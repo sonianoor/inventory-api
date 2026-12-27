@@ -1,0 +1,14 @@
+- name: Configure Prometheus
+  hosts: monitoring
+  become: true
+  tasks:
+    - name: Copy configuration and rules
+      copy:
+        src: "{{ item }}"
+        dest: "/etc/prometheus/{{ item }}"
+        mode: "0644"
+      loop: [prometheus.yml, alert_rules.yml]
+    - name: Restart Prometheus
+      service:
+        name: prometheus
+        state: restarted

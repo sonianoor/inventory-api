@@ -1,0 +1,6 @@
+groups:
+  - name: app_alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="inventory_api"} == 0
+        for: 30s
